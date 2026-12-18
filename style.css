@@ -1,0 +1,581 @@
+/* ==========================================================
+   style.css  -  Tampilan halaman Sandi Vigenère
+
+   Daftar isi:
+   1. Variabel warna (terang dan gelap)
+   2. Dasar halaman
+   3. Background (canvas hujan biner)
+   4. Efek kaca (glass)
+   5. Navigasi dan tombol
+   6. Judul utama (hero)
+   7. Alat sandi: form input dan hasil
+   8. Panel langkah perhitungan dan tabel
+   9. Teks berjalan (ticker)
+  10. Fakta, sejarah, footer
+  11. Layar kecil (responsif)
+   ========================================================== */
+
+
+/* ---------- 1. VARIABEL WARNA ----------
+   Semua warna ditaruh di sini, jadi mau ganti tema cukup ubah di sini.
+   --ac  = biru utama      --b1, --b3 = biru tambahan (dipakai hujan biner)
+   --gl  = lapisan kaca    --gb       = warna dasar di bawah kaca        */
+:root {
+  --bg:  #F6F7F9;   /* warna latar halaman */
+  --ink: #13161B;   /* warna teks utama */
+  --mut: #566070;   /* teks redup */
+  --ln:  #DCE0E6;   /* garis tipis */
+  --ac:  #1D4ED8;   /* biru aksen */
+  --tn:  #E3EBFD;   /* biru muda untuk sorotan di tabel */
+  --on:  #fff;      /* teks di atas warna aksen */
+
+  --gl:  rgba(255, 255, 255, .52);
+  --gs:  rgba(255, 255, 255, .9);
+  --gb:  rgba(246, 247, 249, .55);
+  --sh:  0 14px 36px rgba(20, 30, 60, .09);
+
+  --b1:  #5B9BFF;
+  --b3:  #7FC8FF;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);       /* aman dari poni HP */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Mode gelap otomatis mengikuti pengaturan perangkat */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:  #0E1116;
+    --ink: #EDEFF3;
+    --mut: #9AA3AF;
+    --ln:  #29303A;
+    --ac:  #2F6BFF;
+    --tn:  #12224A;
+
+    --gl:  rgba(255, 255, 255, .07);
+    --gs:  rgba(255, 255, 255, .18);
+    --gb:  rgba(14, 17, 22, .6);
+    --sh:  0 14px 36px rgba(0, 0, 0, .35);
+
+    --b1:  #1F4FD8;
+    --b3:  #1B6FD8;
+
+    color-scheme: dark;
+  }
+}
+
+
+/* ---------- 2. DASAR HALAMAN ---------- */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 Urbanist, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 3px;
+}
+
+/* Pembungkus isi halaman: lebar maksimal dan jarak kiri kanan */
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 5.5vw, 80px);
+  padding-right: clamp(20px, 5.5vw, 80px);
+}
+
+/* Kalau pengguna mematikan animasi di perangkatnya, kita ikuti */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .track { animation: none !important; }
+}
+
+
+/* ---------- 3. BACKGROUND (hujan biner) ----------
+   Canvas menempel di layar penuh, berada di belakang semua isi. */
+#rain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: block;
+  pointer-events: none;           /* klik tembus ke halaman */
+  transform: translateZ(0);       /* dipisah ke lapisan sendiri biar tidak kedip */
+  will-change: transform;
+}
+
+
+/* ---------- 4. EFEK KACA (glass) ----------
+   Dipakai bersama oleh kartu, kotak input, dan tombol pilihan.
+   Lapisan --gb dikasih di bawah supaya angka biner tetap tertutup
+   walaupun blur browser telat dihitung (ini yang bikin kedip dulu). */
+.glass,
+.f,
+.seg {
+  background: linear-gradient(var(--gl), var(--gl)), var(--gb);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transform: translateZ(0);
+}
+
+.glass {
+  border: 1px solid var(--gs);
+  box-shadow: var(--sh);
+}
+
+
+/* ---------- 5. NAVIGASI DAN TOMBOL ---------- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: .14em;
+  text-decoration: none;
+}
+
+.brand b {                         /* titik biru di samping logo */
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ac);
+}
+
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  color: var(--mut);
+}
+.nav nav a { text-decoration: none; }
+.nav nav a:hover { color: var(--ink); }
+
+/* Tombol pilihan berbentuk kapsul (ID/EN, Enkripsi/Dekripsi, Tabel/Tabula) */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--ln);
+  border-radius: 999px;
+  padding: 3px;
+}
+.seg button {
+  font: 500 13px Urbanist, sans-serif;
+  border: 0;
+  background: none;
+  color: var(--mut);
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {   /* tombol yang sedang aktif */
+  background: var(--ac);
+  color: var(--on);
+}
+
+/* Pilihan mode dibuat selebar kolom, dua tombolnya sama lebar */
+#mode { display: flex; }
+#mode button { flex: 1; }
+
+/* Tombol bulat besar ("Coba sekarang", "Salin", dll) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 13px 26px;
+  background: var(--ac);
+  color: var(--on);
+  border: 1px solid var(--ac);
+  font: 500 15px Urbanist, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pill.o {                           /* versi garis tepi saja */
+  background: none;
+  color: var(--ac);
+}
+
+
+/* ---------- 6. JUDUL UTAMA (hero) ---------- */
+.hero {
+  padding-top: clamp(40px, 8vw, 84px);
+  padding-bottom: clamp(40px, 6vw, 64px);
+}
+
+h1 {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(40px, 8.4vw, 80px);   /* mengecil otomatis di layar kecil */
+  line-height: 1.02;
+  letter-spacing: -.015em;
+}
+h1 span, h1 em { display: block; }
+h1 em {
+  font-style: italic;
+  color: var(--ac);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 36px 0 0;
+}
+
+
+/* ---------- 7. ALAT SANDI: FORM DAN HASIL ---------- */
+/* Dua kolom: kiri = input, kanan = langkah perhitungan */
+.tool {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  padding-bottom: clamp(56px, 8vw, 96px);
+}
+
+.col {
+  display: grid;
+  gap: 22px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mut);
+}
+
+/* Kotak input (textarea, input, select) */
+.f {
+  width: 100%;
+  font: 500 18px 'IBM Plex Mono', monospace;
+  color: var(--ink);
+  border: 1px solid var(--gs);
+  border-radius: 12px;
+  padding: 13px 16px;
+  resize: none;
+}
+select.f { font: 400 15px Urbanist, sans-serif; }
+
+/* Pesan error di bawah form */
+.msg {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ac);
+}
+
+/* Kotak hasil */
+.res {
+  border-radius: 24px;
+  padding: 20px 24px 24px;
+}
+.res .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mut);
+}
+.res .top button {
+  padding: 5px 16px;
+  font-size: 13px;
+}
+#res {
+  margin: 10px 0 0;
+  font: 600 30px/1.25 'IBM Plex Mono', monospace;
+  color: var(--ac);
+  letter-spacing: .06em;
+  overflow-wrap: anywhere;
+  min-height: 1.25em;
+}
+
+
+/* ---------- 8. PANEL LANGKAH PERHITUNGAN ---------- */
+.panel {
+  border-radius: 24px;
+  padding: clamp(18px, 2.6vw, 28px);
+  min-width: 0;
+}
+
+.ph {                               /* baris judul panel + tombol tab */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+h2 {
+  margin: 0;
+  font-weight: 300;
+  font-size: 20px;
+  letter-spacing: .06em;
+}
+
+.fm {                               /* rumus: C = (P + K) mod 26 */
+  margin: 18px 0 4px;
+  font: 400 14px 'IBM Plex Mono', monospace;
+  color: var(--mut);
+}
+
+/* Tombol sebelumnya / berikutnya */
+.stp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  font-size: 14px;
+  color: var(--mut);
+}
+.stp button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--ln);
+  background: linear-gradient(var(--gl), var(--gl)), var(--gb);
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+.stp button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+#exp {                              /* contoh hitungan satu huruf */
+  margin: 0 0 16px;
+  font: 500 15px 'IBM Plex Mono', monospace;
+  overflow-wrap: anywhere;
+}
+
+.sc { overflow-x: auto; }           /* tabel lebar bisa digeser ke samping */
+
+table {
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Tabel langkah per huruf (#vt) */
+#vt th {
+  position: sticky;                 /* label baris tetap terlihat saat digeser */
+  left: 0;
+  padding: 0 12px 0 0;
+  font: 400 13px Urbanist, sans-serif;
+  color: var(--mut);
+  text-align: left;
+  white-space: nowrap;
+  background: transparent;
+}
+#vt td {
+  min-width: 44px;
+  height: 42px;
+  text-align: center;
+  font-size: 15px;
+  border-bottom: 1px solid var(--ln);
+  cursor: pointer;
+}
+#vt td.n  { font-size: 13px; color: var(--mut); }                 /* baris angka */
+#vt td.hi { color: var(--ac); font-weight: 600; }                 /* angka yang melewati 25 */
+#vt td.r  { background: var(--tn); color: var(--ac); font-weight: 600; }  /* baris hasil */
+#vt td.sel {                                                      /* huruf yang sedang dipilih */
+  box-shadow: inset 2px 0 var(--ac), inset -2px 0 var(--ac);
+}
+
+/* Tabula recta (#vg), tabel 26 x 26 */
+#vg td, #vg th {
+  width: 24px;
+  min-width: 24px;
+  height: 22px;
+  padding: 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--mut);
+}
+#vg th   { font-weight: 600; }
+#vg .l   { background: var(--tn); color: var(--ink); }            /* baris dan kolom yang aktif */
+#vg th.a { color: var(--ac); }
+#vg .x   { background: var(--ac); color: var(--on); font-weight: 600; }  /* titik temu = hasil */
+
+
+/* ---------- 9. TEKS BERJALAN (ticker) ---------- */
+.ticker {
+  overflow: hidden;
+  padding: 14px 0 6px;
+  white-space: nowrap;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: geser 45s linear infinite;
+}
+.track-grup { display: flex; }      /* dibuat oleh script.js */
+.track span {
+  padding-right: 28px;
+  font-weight: 300;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: .1em;
+}
+.track b {
+  font-weight: 300;
+  color: var(--ac);
+}
+
+/* Geser ke kiri sejauh separuh (karena isinya digandakan, hasilnya mulus) */
+@keyframes geser {
+  to { transform: translateX(-50%); }
+}
+
+.cap {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+
+/* ---------- 10. FAKTA, SEJARAH, FOOTER ---------- */
+h3 {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(34px, 5.4vw, 56px);
+  line-height: 1.08;
+}
+h3 span { display: block; }
+h3 .c { color: var(--ac); }
+
+/* Fakta singkat */
+.facts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding-top: clamp(64px, 9vw, 96px);
+  padding-bottom: clamp(64px, 9vw, 96px);
+}
+.st { display: flex; flex-wrap: wrap; }
+.st div {
+  max-width: 300px;
+  padding: 4px 32px;
+  border-left: 1px solid var(--ln);
+}
+.st div:first-child { border: 0; }
+.st strong {
+  display: block;
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.1;
+}
+.st p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+/* Sejarah */
+.hs {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-bottom: 56px;
+}
+.hs p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--mut);
+}
+
+/* Garis waktu: kolom otomatis menyesuaikan lebar layar */
+.tl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px;
+}
+.tl div {
+  border-top: 1px solid var(--ln);
+  padding-top: 18px;
+}
+.tl strong {
+  display: block;
+  font-weight: 300;
+  font-size: 28px;
+  color: var(--ac);
+}
+.tl h4 {
+  margin: 10px 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.tl p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mut);
+}
+
+/* Kartu "Sandi Bellaso, bernama Vigenère" */
+.name {
+  border-radius: 32px;
+  padding: clamp(28px, 5vw, 56px);
+  margin: clamp(56px, 8vw, 96px) 0;
+}
+.name h3 { font-size: clamp(28px, 4.4vw, 44px); }
+.name p {
+  max-width: 520px;
+  margin: 20px 0 28px;
+  color: var(--mut);
+}
+
+footer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: 26px;
+  padding-bottom: 40px;
+  border-top: 1px solid var(--ln);
+  font-size: 12px;
+  color: var(--mut);
+}
+
+footer p {
+  margin: 0;
+}
+
+footer .copy {
+  margin-top: 10px;
+}
+
+
+/* ---------- 11. LAYAR KECIL ---------- */
+@media (max-width: 960px) {
+  .tool { grid-template-columns: minmax(0, 1fr); }   /* jadi satu kolom */
+  .nav nav a { display: none; }                      /* sembunyikan link menu */
+}

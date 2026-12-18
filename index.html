@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Alat interaktif sandi Vigenère dengan perhitungan langkah demi langkah dan sejarah singkatnya.">
+  <title>Sandi Vigenère</title>
+
+  <!-- Font dari Google Fonts (butuh internet; kalau offline pakai font bawaan) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+  <!-- Semua tampilan ada di style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!--
+  Catatan: semua teks yang tampil di halaman TIDAK ditulis di sini.
+  Elemen dengan atribut data-t="nama_kunci" diisi otomatis oleh script.js
+  dari kamus teks (bahasa Indonesia / Inggris).
+-->
+<body>
+
+  <!-- Background hujan angka biner (digambar oleh script.js) -->
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <!-- ========== NAVIGASI ========== -->
+  <header class="nav wrap">
+    <a class="brand" href="#top">VIGENÈRE</a>
+    <nav>
+      <a href="#cipher" data-t="nav_cipher"></a>
+      <a href="#sejarah" data-t="nav_sejarah"></a>
+      <a href="#fakta" data-t="nav_fakta"></a>
+
+      <!-- Tombol ganti bahasa -->
+      <div class="seg" id="lang" role="group" aria-label="Bahasa / Language">
+        <button data-l="id">ID</button>
+        <button data-l="en">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO (judul besar) ========== -->
+    <section class="hero wrap" id="top">
+      <h1>
+        <span data-t="hero_1"></span>
+        <em data-t="hero_2"></em>
+        <span data-t="hero_3"></span>
+      </h1>
+      <p class="cta">
+        <a class="pill" href="#cipher" data-t="btn_coba"></a>
+        <a class="pill o" href="#sejarah" data-t="btn_sejarah"></a>
+      </p>
+    </section>
+
+    <!-- ========== ALAT SANDI ========== -->
+    <section class="wrap tool" id="cipher">
+
+      <!-- Kolom kiri: input dan hasil -->
+      <div class="col">
+
+        <!-- Pilihan mode: enkripsi / dekripsi -->
+        <div class="seg" id="mode" role="group">
+          <button data-m="enkripsi" data-t="mode_enkripsi"></button>
+          <button data-m="dekripsi" data-t="mode_dekripsi"></button>
+        </div>
+
+        <div>
+          <label for="txt" data-t="label_teks"></label>
+          <textarea id="txt" class="f" rows="2" spellcheck="false" autocomplete="off">ATTACKATDAWN</textarea>
+        </div>
+
+        <div>
+          <label for="key" data-t="label_kunci"></label>
+          <input id="key" class="f" value="LEMON" spellcheck="false" autocomplete="off">
+        </div>
+
+        <div>
+          <label for="opt" data-t="label_nonhuruf"></label>
+          <select id="opt" class="f">
+            <option value="keep" data-t="opsi_biarkan"></option>
+            <option value="drop" data-t="opsi_buang"></option>
+          </select>
+        </div>
+
+        <!-- Pesan error (misalnya kunci kosong) -->
+        <p class="msg" id="msg" role="status"></p>
+
+        <!-- Kotak hasil -->
+        <div class="res glass">
+          <div class="top">
+            <span data-t="label_hasil"></span>
+            <button class="pill" id="copy" type="button" data-t="tombol_salin"></button>
+          </div>
+          <p id="res" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Kolom kanan: panel langkah perhitungan -->
+      <div class="panel glass">
+        <div class="ph">
+          <h2 data-t="judul_langkah"></h2>
+          <!-- Pilihan tampilan: tabel / tabula recta -->
+          <div class="seg" id="views" role="group">
+            <button data-v="tabel" data-t="tab_tabel"></button>
+            <button data-v="tabula" data-t="tab_tabula"></button>
+          </div>
+        </div>
+
+        <p class="fm" id="fm"></p>
+
+        <div id="steps">
+          <!-- Tombol sebelumnya / berikutnya -->
+          <div class="stp">
+            <button id="pv" type="button">‹</button>
+            <span id="sl"></span>
+            <button id="nx" type="button">›</button>
+          </div>
+
+          <p id="exp"></p>
+
+          <!-- Dua tampilan, yang satu disembunyikan lewat atribut hidden -->
+          <div class="sc" id="vt"></div>
+          <div class="sc" id="vg" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TEKS BERJALAN ========== -->
+    <section aria-label="Le chiffre indéchiffrable">
+      <div class="ticker" aria-hidden="true">
+        <div class="track" id="track"></div>
+      </div>
+      <p class="cap" data-t="ticker_cap"></p>
+    </section>
+
+    <!-- ========== FAKTA SINGKAT ========== -->
+    <section class="wrap facts" id="fakta">
+      <h3>
+        <span data-t="fakta_1"></span>
+        <span data-t="fakta_2"></span>
+      </h3>
+      <div class="st" id="st"></div>
+    </section>
+
+    <!-- ========== SEJARAH ========== -->
+    <section class="wrap" id="sejarah">
+      <div class="hs">
+        <h3>
+          <span class="c" data-t="sej_1"></span>
+          <span data-t="sej_2"></span>
+          <span data-t="sej_3"></span>
+        </h3>
+        <p data-t="sej_paragraf"></p>
+      </div>
+
+      <!-- Garis waktu, diisi oleh script.js -->
+      <div class="tl" id="tl"></div>
+
+      <div class="name glass">
+        <h3>
+          <span class="c" data-t="nama_1"></span>
+          <span data-t="nama_2"></span>
+        </h3>
+        <p data-t="nama_paragraf"></p>
+        <a class="pill" href="#cipher" data-t="nama_tombol"></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <p data-t="footer"></p>
+    <p class="copy">© 2026 Vigenère. Tim Return To Monke - Oprec Cyber Rangers</p>
+  </footer>
+
+  <!-- Semua logika ada di script.js -->
+  <script src="script.js"></script>
+</body>
+</html>
