@@ -93,7 +93,7 @@ const TEKS = {
     nama_paragraf: 'Kata kunci Vigenère yang berulang membuat pola tertentu tetap muncul dalam teks sandi. Jika panjang kunci berhasil diketahui, teks dapat dipecah menjadi beberapa sandi Caesar dan dianalisis dengan frekuensi huruf. Karena itu, sandi ini rentan terhadap analisis kriptografi, terutama untuk pesan panjang.',
     contoh_judul: 'Contoh',
     contoh_paragraf: 'Kunci LEMON diulang untuk mengenkripsi teks. Pada pesan panjang, pengulangan kunci dapat meninggalkan pola yang membantu analisis.',
-    contoh_sandi: 'ATTACKXXXXATTACK + LEMON → LXFOPVBJLKLXFOPVR.......etc',
+    contoh_sandi: 'ATTACKXXXXATTACK + LEMON → LXFOPVBJLKLXFOPVR.......dst',
     footer: 'Sumber: Wikipedia (Vigenère cipher); Michigan Technological University (The Vigenère Cipher: Introduction); Kaspersky (Infosec history). '
   },
 
