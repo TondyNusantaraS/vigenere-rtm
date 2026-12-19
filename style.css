@@ -239,6 +239,13 @@ h1 em {
   color: var(--ac);
 }
 
+.hero-desc {
+  max-width: 580px;
+  margin: 20px 0 0;
+  color: var(--mut);
+  font-size: clamp(16px, 1.8vw, 19px);
+}
+
 .cta {
   display: flex;
   flex-wrap: wrap;

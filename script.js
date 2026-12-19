@@ -26,6 +26,7 @@ const TEKS = {
     hero_1: 'SANDI',
     hero_2: 'VIGENÈRE.',
     hero_3: 'LANGKAH DEMI LANGKAH.',
+    hero_paragraf: 'Sandi Vigenère adalah sandi substitusi polialfabetik, yaitu metode enkripsi klasik yang mengganti setiap huruf pesan dengan huruf lain memakai sebuah kata kunci.',
     btn_coba: 'Coba sekarang',
     btn_sejarah: 'Lihat sejarah',
 
@@ -105,6 +106,7 @@ const TEKS = {
     hero_1: 'VIGENÈRE',
     hero_2: 'CIPHER.',
     hero_3: 'STEP BY STEP.',
+    hero_paragraf: 'A substitution cipher that uses a repeating keyword to encrypt and decrypt messages.',
     btn_coba: 'Try it now',
     btn_sejarah: 'See the history',
 
