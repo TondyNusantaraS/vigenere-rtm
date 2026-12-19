@@ -91,6 +91,9 @@ const TEKS = {
     nama_1: 'Kekurangan',
     nama_2: 'Vigènere.',
     nama_paragraf: 'Kata kunci Vigenère yang berulang membuat pola tertentu tetap muncul dalam teks sandi. Jika panjang kunci berhasil diketahui, teks dapat dipecah menjadi beberapa sandi Caesar dan dianalisis dengan frekuensi huruf. Karena itu, sandi ini rentan terhadap analisis kriptografi, terutama untuk pesan panjang.',
+    contoh_judul: 'Contoh',
+    contoh_paragraf: 'Kunci LEMON diulang untuk mengenkripsi teks. Pada pesan panjang, pengulangan kunci dapat meninggalkan pola yang membantu analisis.',
+    contoh_sandi: 'ATTACKXXXXATTACK + LEMON → LXFOPVBJLKLXFOPVR',
     footer: 'Sumber: Wikipedia (Vigenère cipher); Michigan Technological University (The Vigenère Cipher: Introduction); Kaspersky (Infosec history). '
   },
 
@@ -167,6 +170,9 @@ const TEKS = {
     nama_1: 'The weakness of',
     nama_2: 'Vigenère.',
     nama_paragraf: 'Vigenère’s repeating key causes patterns to appear in the ciphertext. Once the key length is identified, the text can be split into several Caesar ciphers and analyzed using letter frequencies. This makes the cipher vulnerable to cryptanalysis, especially for long messages.',
+    contoh_judul: 'Example',
+    contoh_paragraf: 'The key LEMON repeats to encrypt the text. In a long message, this repetition can leave patterns that help cryptanalysis.',
+    contoh_sandi: 'ATTACKXXXXATTACK + LEMON → LXFOPVBJLKLXFOPVR',
     footer: 'Sources: Wikipedia (Vigenère cipher); Michigan Technological University (The Vigenère Cipher: Introduction); Kaspersky (Infosec history).'
   }
 };

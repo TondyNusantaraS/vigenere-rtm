@@ -544,6 +544,10 @@ h3 .c { color: var(--ac); }
 
 /* Kartu kekurangan sandi Vigenère */
 .name {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
   border-radius: 32px;
   padding: clamp(28px, 5vw, 56px);
   margin: clamp(56px, 8vw, 96px) 0;
@@ -551,8 +555,23 @@ h3 .c { color: var(--ac); }
 .name h3 { font-size: clamp(28px, 4.4vw, 44px); }
 .name p {
   max-width: 520px;
-  margin: 20px 0 28px;
+  margin: 20px 0 0;
   color: var(--mut);
+}
+.name-example h4 {
+  margin: 0;
+  color: var(--ac);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 500;
+}
+.name-example code {
+  display: block;
+  margin-top: 16px;
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  font: 500 13px/1.6 "IBM Plex Mono", monospace;
 }
 
 footer {
@@ -577,5 +596,6 @@ footer .copy {
 /* ---------- 11. LAYAR KECIL ---------- */
 @media (max-width: 960px) {
   .tool { grid-template-columns: minmax(0, 1fr); }   /* jadi satu kolom */
+  .name { grid-template-columns: 1fr; }
   .nav nav a { display: none; }                      /* sembunyikan link menu */
 }
