@@ -172,7 +172,7 @@ const TEKS = {
     nama_paragraf: 'Vigenère’s repeating key causes patterns to appear in the ciphertext. Once the key length is identified, the text can be split into several Caesar ciphers and analyzed using letter frequencies. This makes the cipher vulnerable to cryptanalysis, especially for long messages.',
     contoh_judul: 'Example',
     contoh_paragraf: 'The key LEMON repeats to encrypt the text. In a long message, this repetition can leave patterns that help cryptanalysis.',
-    contoh_sandi: 'ATTACKXXXXATTACK + LEMON → LXFOPVBJLKLXFOPVR',
+    contoh_sandi: 'ATTACKXXXXATTACK + LEMON → LXFOPVBJLKLXFOPVR......etc',
     footer: 'Sources: Wikipedia (Vigenère cipher); Michigan Technological University (The Vigenère Cipher: Introduction); Kaspersky (Infosec history).'
   }
 };
