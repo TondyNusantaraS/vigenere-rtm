@@ -88,11 +88,10 @@ const TEKS = {
       ['1861–1865', 'Dipakai di medan perang', 'Pihak Konfederasi memakai cakram sandi kuningan untuk menerapkan Vigenère dalam Perang Saudara AS.'],
       ['1863', 'Kasiski menerbitkan metodenya', 'Friedrich Kasiski menjadi orang pertama yang menerbitkan cara umum memecahkan sandi ini.']
     ],
-    nama_1: 'SANDI BELLASO,',
-    nama_2: 'BERNAMA VIGENÈRE.',
-    nama_paragraf: 'Pada abad ke-19 sandi buatan Bellaso keliru dikaitkan dengan Blaise de Vigenère, sehingga namanya melekat sampai sekarang. Karya Vigenère sendiri adalah sistem autokey yang lebih kuat.',
-    nama_tombol: 'Coba sandinya',
-    footer: 'Sumber: Wikipedia (Vigenère cipher); Michigan Technological University (The Vigenère Cipher: Introduction); Kaspersky (Infosec history). Dibuat untuk tugas kuliah.'
+    nama_1: 'Kekurangan',
+    nama_2: 'Vigènere.',
+    nama_paragraf: 'Kata kunci Vigenère yang berulang membuat pola tertentu tetap muncul dalam teks sandi. Jika panjang kunci berhasil diketahui, teks dapat dipecah menjadi beberapa sandi Caesar dan dianalisis dengan frekuensi huruf. Karena itu, sandi ini rentan terhadap analisis kriptografi, terutama untuk pesan panjang.',
+    footer: 'Sumber: Wikipedia (Vigenère cipher); Michigan Technological University (The Vigenère Cipher: Introduction); Kaspersky (Infosec history). '
   },
 
   en: {
@@ -165,10 +164,9 @@ const TEKS = {
       ['1861–1865', 'Used on the battlefield', 'The Confederacy uses a brass cipher disk to apply Vigenère in the American Civil War.'],
       ['1863', 'Kasiski publishes his method', 'Friedrich Kasiski is the first to publish a general method for breaking the cipher.']
     ],
-    nama_1: 'BELLASO’S CIPHER,',
-    nama_2: 'NAMED VIGENÈRE.',
-    nama_paragraf: 'In the 19th century Bellaso’s cipher was wrongly credited to Blaise de Vigenère, and his name stuck. Vigenère’s own work was a stronger autokey system.',
-    nama_tombol: 'Try the cipher',
+    nama_1: 'The weakness of',
+    nama_2: 'Vigenère.',
+    nama_paragraf: 'Vigenère’s repeating key causes patterns to appear in the ciphertext. Once the key length is identified, the text can be split into several Caesar ciphers and analyzed using letter frequencies. This makes the cipher vulnerable to cryptanalysis, especially for long messages.',
     footer: 'Sources: Wikipedia (Vigenère cipher); Michigan Technological University (The Vigenère Cipher: Introduction); Kaspersky (Infosec history).'
   }
 };
